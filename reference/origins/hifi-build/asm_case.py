@@ -103,11 +103,13 @@ if SITE_MODE:  # real image files instead of a 5 MB page of inline data: URIs
             IMG[k] = f"/work/origins/img/{k}.jpg"
 src = src.replace("/*IMGMAP*/", json.dumps(IMG))
 
-# ---- Methods & tools row (shared list with the Astro case studies) ----
+# ---- Skills and Tools rows (shared lists with the Astro case studies) ----
 import html as _html
 _methods = json.loads((site / "src/data/methods.json").read_text())["origins"]
-src = src.replace("<!--METHODS-->", '<div class="case-methods"><span class="mono">Methods &amp; tools</span><ul>'
-                  + "".join(f"<li>{_html.escape(m)}</li>" for m in _methods) + "</ul></div>")
+_rows = "".join(f'<span class="mono">{label}</span><ul aria-label="{label}">'
+                + "".join(f"<li>{_html.escape(m)}</li>" for m in items) + "</ul>"
+                for label, items in (("Skills", _methods["skills"]), ("Tools", _methods["tools"])) if items)
+src = src.replace("<!--METHODS-->", '<div class="case-methods">' + _rows + "</div>")
 
 # ---- logo ----
 logo = (site / "public/brand/motz-white.svg").read_text()

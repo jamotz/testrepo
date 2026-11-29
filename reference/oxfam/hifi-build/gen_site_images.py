@@ -14,10 +14,10 @@ out.mkdir(parents=True, exist_ok=True)
 M = {
  "hero":       ("process/hill.webp", 1600, 80),
  "persona":    ("process/Screen Shot 2023-10-06 at 12.48.30 PM.png", 1200, 84),
- "wf_ia":      ("process/Screen Shot 2023-09-30 at 2.48.04 PM.png", 1200, 86),
+ "menu_ia":    ("photos/Menu IA.png", 1200, 90),
  "wf_landing": ("process/Screen Shot 2023-09-30 at 2.52.45 PM.png", 1200, 86),
  "wf_portal":  ("process/Screen Shot 2023-11-07 at 2.18.07 PM.png", 1200, 86),
- "annotated":  ("process/Screen Shot 2022-12-18 at 7.08.08 PM.png", 1300, 84),
+ "pain_points":("photos/Pain Points - Account Creation.png", 1200, 90),
  "home":       ("page-00-landing/Landing Page 2022-12-18 at 6.00.15 PM.png", 1200, 82),
  "faq":        ("page-01/FAQ 2022-12-18 at 6.14.15 PM.png", 1100, 82),
  "feedback":   ("page-02/Feedback 2022-12-18 at 6.21.18 PM.png", 1100, 82),
