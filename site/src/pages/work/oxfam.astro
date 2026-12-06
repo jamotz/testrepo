@@ -257,6 +257,8 @@ const hifi = [
     <div class="lb-stage" id="lbstage"><img id="lbimg" alt="Full page" /></div>
     <p class="lb-cap" id="lbcap"></p>
   </div>
+
+  <a class="tryfab" id="tryfab" href="#explore"><span class="dot" aria-hidden="true"></span>Try the prototype<span class="arr" aria-hidden="true">↓</span></a>
 </Base>
 
 <style>
@@ -455,6 +457,21 @@ const hifi = [
     border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;transition:.2s}
   .lb-close:hover{border-color:var(--gold);color:var(--gold);transform:rotate(90deg)}
   .lb-close svg{width:20px;height:20px}
+  /* Floating "Try the prototype" button — jumps to the MVP build, hides while it's on screen */
+  .tryfab{position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:50;display:inline-flex;align-items:center;gap:10px;
+    padding:12px 18px 12px 15px;border-radius:999px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);
+    font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+    box-shadow:0 10px 28px -10px rgba(0,0,0,.55);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility 0s linear 0s}
+  .tryfab:hover{transform:translateY(-2px)}
+  .tryfab:focus-visible{outline:2px solid var(--ac-oxfam);outline-offset:3px}
+  .tryfab .dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ac-oxfam);flex:none}
+  .tryfab .arr{font-size:14px;line-height:1}
+  .tryfab.is-off{opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;
+    transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility 0s linear .25s}
+  :global(html.exp-full) .tryfab{display:none}
+  @media (prefers-reduced-motion:no-preference){.tryfab .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ac-oxfam);animation:trypulse 2.2s ease-out infinite}}
+  @keyframes trypulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.tryfab,.tryfab.is-off{transition:none}.tryfab:hover{transform:none}}
 </style>
 
 <script>
@@ -571,4 +588,25 @@ const hifi = [
     lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
   })();
+
+  // Floating "Try the prototype" button. The site-wide anchor handler does the (Lenis) scroll;
+  // this moves focus to the section and hides the button while the prototype is on screen.
+  {
+    const fab = document.getElementById('tryfab');
+    const target = document.getElementById('explore');
+    if (fab && target) {
+      fab.addEventListener('click', () => {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es) => {
+          const on = es[0].isIntersecting;
+          fab.classList.toggle('is-off', on);
+          fab.setAttribute('aria-hidden', on ? 'true' : 'false');
+          if (on) fab.tabIndex = -1; else fab.removeAttribute('tabindex');
+        }, { threshold: 0.2 }).observe(target);
+      }
+    }
+  }
 </script>
