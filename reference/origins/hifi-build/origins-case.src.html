@@ -175,12 +175,9 @@ figure{margin:0}
 .frame.phone img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top center}
 .frame.phone img.short{object-fit:contain;object-position:center}
 .lofi-pair{margin-top:26px}
-.tests+.tests{margin-top:clamp(34px,5vw,52px)}
+.tests+.tests,.tiles-block+.tests{margin-top:clamp(34px,5vw,52px)}
 /* A/B block: the screen with its finding beside it */
-.ab{display:flex;gap:22px;align-items:flex-start;margin-top:8px}
-.ab figure{margin:0;flex:none;width:210px}
-.ab .body-p{flex:1;min-width:0}
-@media(max-width:560px){.ab{flex-direction:column}.ab figure{width:min(210px,calc(50% - 10px))}}
+
 @media(max-width:900px){.quad{grid-template-columns:1fr 1fr}}
 .viewhint{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--muted);margin-top:16px}
@@ -196,6 +193,12 @@ figure{margin:0}
 .au{padding:16px 16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
 .au b{display:block;font-family:var(--display);font-size:.98rem;color:var(--ink);margin-bottom:6px}
 .au p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start;margin-top:18px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles .frame.fit{padding:8px}
+.vtag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 7px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-soft);vertical-align:1px}
 
 /* SWOT: four neutral tabs; the active one is outlined in orange. Below, the three stores
    side by side, each showing the selected quadrant. */
@@ -502,18 +505,23 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
 
   <section id="testing">
     <div class="shead"><span class="n">06</span><h2>Prototype testing</h2></div>
-    <!-- two rows of two: each block is a heading, a line or two, and its screens -->
-    <div class="two tests">
-      <div>
-        <p class="subh">A/B testing &mdash; product display</p>
-        <div class="ab">
-          <figure><div class="frame phone"><img data-img="abtest" alt="User testing hi-fi shop variation"></div><figcaption class="cap"><b>Shop variation</b> &mdash; hi-fi flower page, tested at the counter</figcaption></figure>
-          <p class="body-p">I crafted multiple variations of product displays to gather opinions on what customers liked. Customers preferred the version with the review system displayed.</p>
-        </div>
+    <!-- the four product tiles across the full width, then two rows of two -->
+    <div class="tiles-block">
+      <p class="subh">A/B testing &mdash; product tiles</p>
+      <p class="body-p" style="max-width:70ch">I crafted four product tile variations to gather opinions on what customers liked. Two are tall, giving the price and the add button their own rows. Two are short, putting sizes and the add button on one line so more products fit on screen. Customers preferred the versions with the review system displayed.</p>
+      <div class="tiles">
+        <figure><div class="frame fit"><img data-img="tile_v1" alt="Product tile V1, tall: rating, name, one size and price, See more sizes button"></div><figcaption class="cap"><b>V1</b> <span class="vtag">Tall</span> &mdash; one size up front, the rest behind &ldquo;See more sizes&rdquo;</figcaption></figure>
+        <figure><div class="frame fit"><img data-img="tile_v2" alt="Product tile V2, tall: price with star rating, size chips and a full-width Add to cart button"></div><figcaption class="cap"><b>V2</b> <span class="vtag">Tall</span> &mdash; every size shown, full-width Add to cart</figcaption></figure>
+        <figure><div class="frame fit"><img data-img="tile_v3" alt="Product tile V3, short: rating beside the name, one size and Add on the same line"></div><figcaption class="cap"><b>V3</b> <span class="vtag">Short</span> &mdash; rating beside the name, Add next to the size</figcaption></figure>
+        <figure><div class="frame fit"><img data-img="tile_v4" alt="Product tile V4, short: star row beside the name, size chips and Add on one line"></div><figcaption class="cap"><b>V4</b> <span class="vtag">Short</span> &mdash; star rating, sizes and Add on one line</figcaption></figure>
       </div>
+    </div>
+    <div class="two tests">
       <div>
         <p class="subh">Guide Me results</p>
         <p class="body-p">I gathered feedback on the depth of the &ldquo;Guide Me&rdquo; section and created a more in-depth system with a new layout for its results.</p>
+      </div>
+      <div>
         <div class="callout" style="margin-top:22px">Tested at the counter, with the people who&rsquo;d actually use it.</div>
       </div>
     </div>

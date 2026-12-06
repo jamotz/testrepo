@@ -41,7 +41,7 @@ for wt in ("500","600","700"):
 src = src.replace("/*FONTS*/", "\n".join(fcss))
 
 # ---- images ----
-def embed(relpath, maxw, q=82):
+def embed(relpath, maxw, q=82, trim=False):
     im = Image.open(org / relpath)
     if im.mode in ("RGBA", "P", "LA"):
         bg = Image.new("RGB", im.size, (255, 255, 255))
@@ -50,6 +50,12 @@ def embed(relpath, maxw, q=82):
         im = bg
     elif im.mode != "RGB":
         im = im.convert("RGB")
+    if trim:  # crop the white canvas around the artwork, leaving a small margin
+        from PIL import ImageChops
+        box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+        if box:
+            m = 6
+            im = im.crop((max(box[0]-m, 0), max(box[1]-m, 0), min(box[2]+m, im.width), min(box[3]+m, im.height)))
     if im.width > maxw:
         im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, "JPEG", quality=q, optimize=True)
@@ -76,7 +82,10 @@ M = {
  "home_v2":   ("hifi/Hi-Fi Home Page V2.png", 760, 82),
  "acct_v1":   ("hifi/Hi-Fi Account Settings V1.png", 760, 82),
  "acct_v2":   ("hifi/Hi-Fi Account Settings V2.png", 760, 82),
- "abtest":    ("flow/User Testing - Hi-Fi Shop Variation - Flower.png", 860, 82),
+ "tile_v1":   ("lofi/Product Tile V1.png", 680, 86, True),
+ "tile_v2":   ("lofi/Product Tile V2.png", 680, 86, True),
+ "tile_v3":   ("lofi/Product Tile V3.png", 680, 86, True),
+ "tile_v4":   ("lofi/Product Tile V4.png", 680, 86, True),
  "flow_rec":  ("flow/User Flow - Recommended Changes.png", 1500, 84),
  "filt_rec":  ("flow/Filters - Recommended Changes.png", 1500, 84),
  "hifi_over": ("hifi/Hi-Fi Overview.png", 1500, 84),
@@ -85,9 +94,9 @@ M = {
  "hifi_acct": ("hifi/Hi-Fi Account Page.png", 760, 82),
 }
 IMG = {}
-for k, (rel, w, q) in M.items():
+for k, (rel, w, q, *trim) in M.items():
     try:
-        IMG[k] = embed(rel, w, q)
+        IMG[k] = embed(rel, w, q, *trim)
     except Exception as e:
         print("WARN", k, rel, e)
 IMG["home_v2b"] = IMG.get("home_v2", "")
