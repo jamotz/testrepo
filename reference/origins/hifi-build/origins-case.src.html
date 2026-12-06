@@ -190,12 +190,51 @@ figure{margin:0}
 .rows li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline;color:var(--ink-soft)}
 .rows .mono{color:var(--ac)}
 
-.swot{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
-@media(max-width:820px){.swot{grid-template-columns:1fr 1fr}}
-.sw{border-radius:12px;padding:18px 16px;color:#1E1A12}
-.sw b{font-family:var(--display);font-size:.95rem;display:block;margin-bottom:8px;text-transform:uppercase}
-.sw p{font-size:13px;line-height:1.5}
-.sw.s1{background:#B7D9A5}.sw.s2{background:#F2E4A0}.sw.s3{background:#A9C6E8}.sw.s4{background:#EFA9A0}
+.audit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.audit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.audit{grid-template-columns:1fr}}
+.au{padding:16px 16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.au b{display:block;font-family:var(--display);font-size:.98rem;color:var(--ink);margin-bottom:6px}
+.au p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+
+/* SWOT: four neutral tabs; the active one is outlined in orange. Below, the three stores
+   side by side, each showing the selected quadrant. */
+.swot{margin-top:18px}
+.swot-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swt{appearance:none;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 10px;
+  padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink-soft);
+  transition:border-color .25s ease,background .25s ease,color .25s ease}
+.swt:hover{border-color:var(--line-2);color:var(--ink)}
+.swt-l{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1;color:var(--muted);transition:color .25s ease}
+.swt b{font-family:var(--display);font-weight:600;font-size:.98rem;color:inherit}
+.swt-q{grid-column:2;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.swt[aria-selected="true"]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--panel));color:var(--ink);box-shadow:0 0 0 1px var(--ac) inset}
+.swt[aria-selected="true"] .swt-l{color:var(--ac)}
+.swot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.swc{display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.swc-h{display:grid;gap:3px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.swc-h b{font-family:var(--display);font-size:1.08rem;color:var(--ink)}
+.swc-h span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.swc.is-us .swc-h span{color:var(--ac)}
+.swc-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.swc ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.swc li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.swc li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:2px;background:var(--ac)}
+.swc li b{color:var(--ink);font-weight:600}
+.swc-take{margin:auto 0 0;padding-top:16px;margin-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink)}
+.swc-take span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.swot-meta{font-size:12.5px;color:var(--muted);margin-top:14px;max-width:80ch}
+.swc-q[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.swc-q:not([hidden]){animation:swin .3s ease both}}
+@keyframes swin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.swt-q{display:none}.swot-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.swot-tabs{gap:6px}.swt{grid-template-columns:1fr;justify-items:center;text-align:center;padding:10px 4px;gap:4px}.swt b{font-size:.66rem;letter-spacing:-.01em}}
+@media(max-width:400px){.swot-tabs{gap:4px}.swt{padding:10px 1px}.swt b{font-size:.6rem;letter-spacing:-.02em}}
+.impl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.impl li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.impl span{font-family:var(--display);font-weight:600;color:var(--ink)}
+.impl p{margin:0;color:var(--ink-soft)}
+@media(max-width:560px){.impl li{grid-template-columns:1fr;gap:4px}}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 @media(max-width:640px){.stats{grid-template-columns:1fr}}
@@ -342,9 +381,9 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
           <li><span class="mono">04</span>Create better marketing for the app</li>
         </ul>
         <p class="subh">Identifying the issues</p>
-        <p class="body-p">The store doesn&rsquo;t clearly or consistently display product information. Pricing is often wrong &mdash; sale prices show as a dollar off, or contradict the posted deal. Menus and filters need reorganizing. The shopping cart exceeds the proportions of the screen and doesn&rsquo;t display pricing correctly. The blog and messages serve little purpose and could be removed, replaced, or reimagined.</p>
+        <p class="body-p">I audited the app screen by screen on an iPhone 14, the way a customer would use it. Product information wasn&rsquo;t displayed clearly or consistently. Pricing was often wrong: sale prices showed as a dollar off or contradicted the posted deal, and two-for deals never discounted in the cart. Search returned the whole shop no matter what you typed, across 700+ products. Many filters led nowhere, and the blog and messages repeated what the website and texts already did.</p>
         <p class="subh">Proposed solution</p>
-        <p class="body-p">Take user feedback and create an interface that displays information properly while keeping an organized appearance. Make sure the inventory, server, and in-house systems are properly connected so information stays correct. Add a new section that creates real interaction with the app &mdash; education and reviews.</p>
+        <p class="body-p">Take user feedback and create an interface that displays information properly while keeping an organized appearance. Make sure the inventory, server and in-house systems are connected so prices, stock and loyalty points stay correct. Replace the parts of the app nobody used with sections that give people a reason to open it: a learning center built on the store&rsquo;s own training, product reviews, and a calendar for deals and events.</p>
       </div>
       <div>
         <div class="phones">
@@ -354,19 +393,38 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
         <div class="callout" style="margin-top:26px">I wasn&rsquo;t guessing at the pain points &mdash; I rang them up at the register every day.</div>
       </div>
     </div>
+    <p class="subh" style="margin-top:40px">The audit, screen by screen</p>
+    <div class="audit">
+      <div class="au"><b>Landing</b><p>Asked for location on every launch, with a prompt styled to look like an iOS alert. The customer&rsquo;s own store showed greyed out, as if it were closed.</p></div>
+      <div class="au"><b>Sign-up</b><p>Asked for an email after a phone-number sign-up, with no way to opt out of newsletters. When SMS verification failed, the email fallback froze or reset the app to the start.</p></div>
+      <div class="au"><b>Home</b><p>Sometimes blank, sometimes full of deals. Graphics were shrunk down from the website until their QR codes were unreadable, and sale prices showed as a dollar off.</p></div>
+      <div class="au"><b>Shop</b><p>Search returned the whole shop for any query. Filters pointed at products that didn&rsquo;t exist, vapes couldn&rsquo;t be ordered and nothing said so, and unlabeled product piled up under &ldquo;Gear.&rdquo;</p></div>
+      <div class="au"><b>Product tiles</b><p>Tiles listed their category twice (&ldquo;flower/flower&rdquo;), some didn&rsquo;t show the brand, and sizes of the same strain were scattered apart.</p></div>
+      <div class="au"><b>Cart</b><p>Going back to the shop cleared every filter and landed on the home page. Two-for deals never discounted, and a required pickup time added a step the staff didn&rsquo;t use.</p></div>
+      <div class="au"><b>Profile</b><p>Loyalty totals didn&rsquo;t match the store&rsquo;s system: my own account showed 34 points in the app against 22,400+ on file. Recommendations were buried here instead of on the home page.</p></div>
+      <div class="au"><b>Messages &amp; blog</b><p>Messages repeated the texts customers already got, then disappeared after opening. The blog read like a Redmond travel guide instead of covering the store&rsquo;s classes, events and education.</p></div>
+    </div>
     <p class="viewhint"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Click any image to expand it full size</p>
   </section>
 
   <section id="research">
     <div class="shead"><span class="n">03</span><h2>Research approach</h2></div>
-    <p class="lead">I researched competitor websites of local shops as well as the top-performing store in the state to gather insight into content layout and overall structure &mdash; then went straight to the people at the counter.</p>
+    <p class="lead">I studied how competing shops structured their storefronts, menus and deals, then went straight to the people at the counter: customers who used the app, and the ones who didn&rsquo;t.</p>
     <p class="subh">Competitive market analysis &mdash; SWOT</p>
-    <div class="swot">
-      <div class="sw s1"><b>Strengths</b><p>What makes our app unique &mdash; what functions better than other competitors?</p></div>
-      <div class="sw s2"><b>Weaknesses</b><p>What makes our app function and look worse than our competitors?</p></div>
-      <div class="sw s3"><b>Opportunities</b><p>What can we do to get ahead of our competitors using new innovations?</p></div>
-      <div class="sw s4"><b>Threats</b><p>What do the competitors do better than our store?</p></div>
+    <p class="body-p" style="max-width:66ch">I compared Origins with two local competitors: Hashtag Cannabis, the strongest storefront experience nearby, and Always Greener, which competed on price and speed. I looked at information architecture, product discovery, promotions and how each store keeps customers coming back.</p>
+    <div class="swot" data-swot>
+      <div class="swot-tabs" role="tablist" aria-label="SWOT category"><button type="button" class="swt" role="tab" id="swt-s" aria-controls="swot-panel" aria-selected="true" tabindex="0" data-q="s"><span class="swt-l" aria-hidden="true">S</span><b>Strengths</b><span class="swt-q">What does each store do well?</span></button><button type="button" class="swt" role="tab" id="swt-w" aria-controls="swot-panel" aria-selected="false" tabindex="-1" data-q="w"><span class="swt-l" aria-hidden="true">W</span><b>Weaknesses</b><span class="swt-q">Where does each experience fall short?</span></button><button type="button" class="swt" role="tab" id="swt-o" aria-controls="swot-panel" aria-selected="false" tabindex="-1" data-q="o"><span class="swt-l" aria-hidden="true">O</span><b>Opportunities</b><span class="swt-q">What could each store improve?</span></button><button type="button" class="swt" role="tab" id="swt-t" aria-controls="swot-panel" aria-selected="false" tabindex="-1" data-q="t"><span class="swt-l" aria-hidden="true">T</span><b>Threats</b><span class="swt-q">What puts Origins at risk?</span></button></div>
+      <div class="swot-cols" role="tabpanel" id="swot-panel" aria-labelledby="swt-s"><article class="swc is-us"><header class="swc-h"><b>Origins</b><span>Our store &middot; education-led</span></header><div class="swc-q" data-q="s"><ul><li>Established brand recognition and a recognizable identity</li><li>A dedicated mobile app and online shopping experience</li><li>A loyalty program that encourages repeat purchases</li><li>Broad product selection across many categories</li><li>Educational positioning and knowledgeable in-store staff</li></ul></div><div class="swc-q" data-q="w" hidden><ul><li><b>Complex IA</b> Unnecessary navigation and filtering get in the way of finding products</li><li><b>Inconsistent product info</b> Ratios, potency, serving sizes and weights are hard to compare</li><li><b>Little guided discovery</b> Unfamiliar terms leave less experienced customers behind</li><li><b>Unclear availability</b> Category organization and platform restrictions confuse what can be ordered</li><li><b>Information overload</b> Technical specs and descriptions pile up without a clear hierarchy</li></ul></div><div class="swc-q" data-q="o" hidden><ul><li><b>Simplify the IA</b> Fewer steps through intuitive category navigation</li><li><b>Better product cards</b> Standardize price, potency, ratios and serving sizes</li><li><b>Guided shopping</b> Discovery by desired experience, consumption method and preference</li><li><b>Visible promotions</b> A deals calendar and clear sale pricing</li><li><b>Education throughout</b> Learning content woven into the shopping journey</li><li><b>One mobile experience</b> Consistent web and app, honest about platform limits</li></ul></div><div class="swc-q" data-q="t" hidden><ul><li>Competitors with intuitive storefronts and streamlined purchasing</li><li>Price-focused dispensaries winning customers with aggressive discounts</li><li>Rising expectations for personalization and convenience</li><li>Third-party e-commerce platforms giving competitors the same features</li><li>Cannabis regulations and app-store policies that restrict digital shopping</li></ul></div><p class="swc-take"><span>Takeaway</span>Reduce the effort it takes to discover, understand and buy products, rather than adding more features.</p></article><article class="swc"><header class="swc-h"><b>Hashtag Cannabis</b><span>Competitor 01 &middot; UX &amp; storefront</span></header><div class="swc-q" data-q="s"><ul><li><b>Functional e-commerce</b> A well-structured shop with intuitive category navigation</li><li><b>Strong IA</b> Logical product organization reduces browsing friction</li><li><b>Clear promotions</b> Discounts and incentives are easy to find</li><li><b>Clean product layout</b> Browsing and comparing without clutter</li><li><b>Convenient purchasing</b> Online ordering and pickup keep shopping efficient</li></ul></div><div class="swc-q" data-q="w" hidden><ul><li><b>Uneven design quality</b> The landing page lacks the storefront&rsquo;s visual polish</li><li><b>Redundant locations</b> Store locations repeat within the same panel</li><li><b>Weak promo hierarchy</b> Three centered images give offers little structure</li><li><b>Disjointed experience</b> Landing page and shop feel like different products</li><li><b>Scattered offers</b> Promotions spread across sections instead of in one place</li></ul></div><div class="swc-q" data-q="o" hidden><ul><li><b>Redesign the landing page</b> Match the hierarchy and consistency of the storefront</li><li><b>Consolidate locations</b> Remove repetition and simplify store selection</li><li><b>Organize promotions</b> Categorized deal cards, stronger imagery and a calendar</li><li><b>Sort deals</b> Group promotions by category, brand or discount</li><li><b>Design consistency</b> Standard type, spacing, components and navigation</li></ul></div><div class="swc-q" data-q="t" hidden><p class="swc-note">Threats to Origins</p><ul><li>Its strong online shop sets the usability benchmark for the area</li><li>Clear sales communication draws discount-minded customers</li><li>Convenient ordering and pickup streamline purchasing</li><li>Existing incentives encourage repeat business</li></ul></div><p class="swc-take"><span>Takeaway</span>Strong functional UX with room to improve visual consistency. Origins can match its usability and stand apart with more personal discovery.</p></article><article class="swc"><header class="swc-h"><b>Always Greener</b><span>Competitor 02 &middot; price &amp; convenience</span></header><div class="swc-q" data-q="s"><ul><li><b>Competitive pricing</b> Low prices appeal to budget-conscious customers</li><li><b>Simple discounts</b> Deals are easy to understand and explain</li><li><b>Fast checkout</b> Quick purchasing suits convenience-focused shoppers</li><li><b>Clear value</b> Price and speed are its recognizable advantages</li></ul></div><div class="swc-q" data-q="w" hidden><ul><li><b>Poor digital usability</b> Desktop and mobile storefronts are hard to navigate</li><li><b>No app</b> No dedicated mobile app at the time of the assessment</li><li><b>Cramped store layout</b> The floor plan restricts movement and browsing</li><li><b>Cluttered ads</b> Too much information and weak hierarchy</li><li><b>Inconsistent service</b> Staff interactions and environment vary visit to visit</li></ul></div><div class="swc-q" data-q="o" hidden><ul><li><b>Modernize the shop</b> A responsive site with better IA and product organization</li><li><b>Open up the floor</b> Clearer merchandising and pathways in store</li><li><b>Customer service</b> Better staff training and a more welcoming experience</li><li><b>Redesign promotions</b> Consistent branding, concise messaging, stronger hierarchy</li><li><b>Rework loyalty</b> A program that is easier to understand and more rewarding</li><li><b>Connect channels</b> A smoother path from discovery to checkout</li></ul></div><div class="swc-q" data-q="t" hidden><p class="swc-note">Threats to Origins</p><ul><li>Aggressive pricing attracts price-sensitive customers regardless of usability</li><li>Experienced customers may value fast checkout over extra features</li><li>Simple deals can outweigh a loyalty program</li><li>Convenience-focused purchasing competes for returning customers</li></ul></div><p class="swc-take"><span>Takeaway</span>Competes on affordability and speed. Origins can differentiate on usability, discovery and engagement instead of price alone.</p></article></div>
+      <p class="swot-meta">A snapshot from when I did the research; these stores may have changed since. For the competitors, Threats lists what each one posed to Origins.</p>
     </div>
+    <p class="subh" style="margin-top:34px">From competitor to design decision</p>
+    <ul class="impl">
+      <li><span>Hashtag&rsquo;s intuitive IA</span><p>An equally easy shop, with more guidance for people who aren&rsquo;t sure what they want</p></li>
+      <li><span>Hashtag&rsquo;s clear promotions</span><p>Categorized offers and a deals calendar</p></li>
+      <li><span>Always Greener&rsquo;s lower prices</span><p>Compete on value, education and convenience rather than price alone</p></li>
+      <li><span>Always Greener&rsquo;s quick checkout</span><p>Fewer steps between choosing a product and placing the order</p></li>
+      <li><span>Little personalization anywhere</span><p>Effects-based discovery, clear cannabinoid information and personal recommendations</p></li>
+    </ul>
     <div class="two" style="margin-top:34px">
       <div>
         <p class="subh">User interviews &mdash; in person</p>
@@ -402,7 +460,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
       </div>
     </div>
     <p class="subh">Information architecture</p>
-    <p class="body-p" style="max-width:66ch">The information architecture had several issues &mdash; the major concern being that <strong style="color:var(--ink)">many filters either led to no products or returned incorrect products.</strong> Filters pointed at things the system couldn&rsquo;t serve: categories with no inventory behind them, ratios no one could explain, and a &ldquo;gear&rdquo; bucket full of unlabeled product.</p>
+    <p class="body-p" style="max-width:66ch">The information architecture had several issues &mdash; the major concern being that <strong style="color:var(--ink)">many filters either led to no products or returned incorrect products.</strong> Filters pointed at things the system couldn&rsquo;t serve: categories with no inventory behind them, ratios no one could explain, and a &ldquo;gear&rdquo; bucket full of unlabeled product, glass and paraphernalia. Subcategories repeated their parent (&ldquo;Concentrates &ndash; Rosin&rdquo;), and the lifestyle categories meant little to a first-time customer without saying where indica and sativa fit. I proposed starting from five base filters: indica to sativa, size, brand, form of consumption, and a dedicated path for CBD and holistic products.</p>
     <figure style="margin-top:18px">
       <div class="frame fit"><img data-img="filt_pain" alt="Filter structure — pain points"></div>
       <figcaption class="cap"><b>Filter analysis</b> &mdash; the existing filter tree, mapped against what the system could actually serve</figcaption>
@@ -492,7 +550,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
 
   <section id="redesign">
     <div class="shead"><span class="n">07</span><h2>The redesign</h2></div>
-    <p class="lead">Refining the information architecture and user flow was essential in reimagining the new set of menus and pages to seamlessly align with the app&rsquo;s needs.</p>
+    <p class="lead">Refining the information architecture and user flow was essential to reimagining the menus and pages. The redesign answers the SWOT&rsquo;s opportunities with THC / CBD / Blend navigation, consistent product information on every card, a guided shopping wizard and a redesigned deals experience.</p>
     <p class="subh">A leveled filter system</p>
     <div class="lvl">
       <div class="lv"><b>Level 1 &mdash; Basic</b><p>Indica &harr; Sativa spectrum mapped to plain feelings (sedative body high &rarr; euphoric &amp; creative), size, form of consumption, and brand. Enough for anyone to shop confidently.</p></div>
@@ -591,6 +649,24 @@ document.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribu
   top();addEventListener("scroll",top,{passive:true});
   ins.forEach(function(t){addEventListener(t,release,{capture:true,passive:true});});
   setTimeout(release,8000);
+})();
+/* SWOT tabs: click or arrow keys switch every store's column to the same quadrant */
+(function(){
+  var root=document.querySelector("[data-swot]");if(!root)return;
+  var tabs=[].slice.call(root.querySelectorAll(".swt")),panel=root.querySelector(".swot-cols");
+  function pick(t,focus){
+    tabs.forEach(function(b){var on=b===t;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});
+    var q=t.getAttribute("data-q");
+    root.querySelectorAll(".swc-q").forEach(function(d){d.hidden=d.getAttribute("data-q")!==q;});
+    panel.setAttribute("aria-labelledby",t.id);if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){pick(t);});
+    t.addEventListener("keydown",function(e){
+      var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+      if(j===undefined)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);
+    });
+  });
 })();
 /* Header: solid once scrolled; phone menu (same behavior as the main site) */
 (function(){
