@@ -52,9 +52,10 @@ def embed(relpath, maxw, q=82, trim=False):
         im = im.convert("RGB")
     if trim:  # crop the white canvas around the artwork, leaving a small margin
         from PIL import ImageChops
-        box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+        th = 12 if trim is True else trim  # a number trims harder: ignores light labels, keeps only the dark phone outline
+        box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > th else 0).getbbox()
         if box:
-            m = 6
+            m = 6 if trim is True else 0
             im = im.crop((max(box[0]-m, 0), max(box[1]-m, 0), min(box[2]+m, im.width), min(box[3]+m, im.height)))
     if im.width > maxw:
         im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
@@ -87,10 +88,11 @@ M = {
  "tile_v4":   ("lofi/Product Tile V4.png", 680, 86, True),
  "flow_rec":  ("flow/User Flow - Recommended Changes.png", 1500, 84),
  "hifi_over": ("hifi/Hi-Fi Overview.png", 1500, 84),
- "hifi_land": ("hifi/Hi-Fi Landing Page.png", 760, 82),
- "hifi_prod": ("hifi/Hi-Fi Product Page - Shop - Concentrate.png", 760, 82),
- "hifi_edu":  ("hifi/EDUCATION.png", 760, 82),
- "hifi_acct": ("hifi/Hi-Fi Account Page.png", 760, 82),
+ "hifi_land": ("hifi/Hi-Fi Landing Page.png", 760, 82, 120),
+ "hifi_deals":("hifi/DEALS.png", 760, 82, 120),
+ "hifi_prod": ("hifi/Hi-Fi Product Page - Shop - Concentrate.png", 760, 82, 120),
+ "hifi_edu":  ("hifi/EDUCATION.png", 760, 82, 120),
+ "hifi_acct": ("hifi/Hi-Fi Account Page.png", 760, 82, 120),
 }
 IMG = {}
 for k, (rel, w, q, *trim) in M.items():
@@ -98,7 +100,6 @@ for k, (rel, w, q, *trim) in M.items():
         IMG[k] = embed(rel, w, q, *trim)
     except Exception as e:
         print("WARN", k, rel, e)
-IMG["home_v2b"] = IMG.get("home_v2", "")
 if SITE_MODE:  # real image files instead of a 5 MB page of inline data: URIs
     img_dir = site / "public/work/origins/img"
     if img_dir.exists():
