@@ -181,6 +181,10 @@ figure{margin:0}
    show from the top (the rest is a click away); short ones sit centered without cropping. */
 .phones{display:flex;flex-wrap:wrap;gap:20px;margin-top:8px}
 .phones figure{margin:0;width:min(210px,calc(50% - 10px))}
+/* the five final screens share one row on wide screens */
+.phones.five figure{width:calc((100% - 80px) / 5)}
+@media(max-width:900px){.phones.five figure{width:calc((100% - 40px) / 3)}}
+@media(max-width:560px){.phones.five figure{width:calc(50% - 10px)}}
 .frame.phone{padding:10px;background:#fff}
 .frame.phone img{width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top center}
 .frame.phone img.short{object-fit:contain;object-position:center}
@@ -633,10 +637,11 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
       <div class="frame fit"><img data-img="hifi_over" alt="Hi-fi frame overview map"></div>
       <figcaption class="cap"><b>Hi-fi overview</b> &mdash; the full frame map: landing &rarr; home &rarr; guide/shop &rarr; product &rarr; education &rarr; account &rarr; cart</figcaption>
     </figure>
-    <div class="phones">
+    <div class="phones five">
       <figure><div class="frame phone"><img data-img="hifi_land" alt="Hi-fi landing &#8212; store picker"></div><figcaption class="cap"><b>Landing</b> &mdash; pick a store, no location grab</figcaption></figure>
       <figure><div class="frame phone"><img data-img="home_v2b" alt="Hi-fi home final"></div><figcaption class="cap"><b>Home</b> &mdash; deals front and center</figcaption></figure>
       <figure><div class="frame phone"><img data-img="hifi_prod" alt="Hi-fi product page &#8212; concentrate"></div><figcaption class="cap"><b>Product</b> &mdash; reviews, feelings &amp; taste chips</figcaption></figure>
+      <figure><div class="frame phone"><img data-img="hifi_edu" alt="Hi-fi Origins U education page"></div><figcaption class="cap"><b>Origins U</b> &mdash; the store&rsquo;s training, open to customers</figcaption></figure>
       <figure><div class="frame phone"><img data-img="hifi_acct" alt="Hi-fi account page"></div><figcaption class="cap"><b>Account</b> &mdash; points, orders, reviews in reach</figcaption></figure>
     </div>
     <p class="viewhint"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Click any frame to view it full size</p>
@@ -689,7 +694,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
 </div>
 
 <script>
-const IMG={"hero": "/work/origins/img/hero.jpg", "cluttered": "/work/origins/img/cluttered.jpg", "pricing": "/work/origins/img/pricing.jpg", "survey_u": "/work/origins/img/survey_u.jpg", "survey_n": "/work/origins/img/survey_n.jpg", "persona1": "/work/origins/img/persona1.jpg", "persona2": "/work/origins/img/persona2.jpg", "flow_pain": "/work/origins/img/flow_pain.jpg", "lofi_new": "/work/origins/img/lofi_new.jpg", "lofi_g1a": "/work/origins/img/lofi_g1a.jpg", "lofi_g2": "/work/origins/img/lofi_g2.jpg", "lofi_shop": "/work/origins/img/lofi_shop.jpg", "lofi_scroll": "/work/origins/img/lofi_scroll.jpg", "lifestyle": "/work/origins/img/lifestyle.jpg", "sizetoggle": "/work/origins/img/sizetoggle.jpg", "home_v1b": "/work/origins/img/home_v1b.jpg", "home_v2": "/work/origins/img/home_v2.jpg", "acct_v1": "/work/origins/img/acct_v1.jpg", "acct_v2": "/work/origins/img/acct_v2.jpg", "tile_v1": "/work/origins/img/tile_v1.jpg", "tile_v2": "/work/origins/img/tile_v2.jpg", "tile_v3": "/work/origins/img/tile_v3.jpg", "tile_v4": "/work/origins/img/tile_v4.jpg", "flow_rec": "/work/origins/img/flow_rec.jpg", "hifi_over": "/work/origins/img/hifi_over.jpg", "hifi_land": "/work/origins/img/hifi_land.jpg", "hifi_prod": "/work/origins/img/hifi_prod.jpg", "hifi_acct": "/work/origins/img/hifi_acct.jpg", "home_v2b": "/work/origins/img/home_v2b.jpg"};
+const IMG={"hero": "/work/origins/img/hero.jpg", "cluttered": "/work/origins/img/cluttered.jpg", "pricing": "/work/origins/img/pricing.jpg", "survey_u": "/work/origins/img/survey_u.jpg", "survey_n": "/work/origins/img/survey_n.jpg", "persona1": "/work/origins/img/persona1.jpg", "persona2": "/work/origins/img/persona2.jpg", "flow_pain": "/work/origins/img/flow_pain.jpg", "lofi_new": "/work/origins/img/lofi_new.jpg", "lofi_g1a": "/work/origins/img/lofi_g1a.jpg", "lofi_g2": "/work/origins/img/lofi_g2.jpg", "lofi_shop": "/work/origins/img/lofi_shop.jpg", "lofi_scroll": "/work/origins/img/lofi_scroll.jpg", "lifestyle": "/work/origins/img/lifestyle.jpg", "sizetoggle": "/work/origins/img/sizetoggle.jpg", "home_v1b": "/work/origins/img/home_v1b.jpg", "home_v2": "/work/origins/img/home_v2.jpg", "acct_v1": "/work/origins/img/acct_v1.jpg", "acct_v2": "/work/origins/img/acct_v2.jpg", "tile_v1": "/work/origins/img/tile_v1.jpg", "tile_v2": "/work/origins/img/tile_v2.jpg", "tile_v3": "/work/origins/img/tile_v3.jpg", "tile_v4": "/work/origins/img/tile_v4.jpg", "flow_rec": "/work/origins/img/flow_rec.jpg", "hifi_over": "/work/origins/img/hifi_over.jpg", "hifi_land": "/work/origins/img/hifi_land.jpg", "hifi_prod": "/work/origins/img/hifi_prod.jpg", "hifi_edu": "/work/origins/img/hifi_edu.jpg", "hifi_acct": "/work/origins/img/hifi_acct.jpg", "home_v2b": "/work/origins/img/home_v2b.jpg"};
 document.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribute('data-img'); if(IMG[k]) el.src=IMG[k];});
 /* a link here (no #hash) opens at the top; browser back/forward keeps its place. The
    portfolio Artifact's viewer restores its own scroll after load (dropping visitors

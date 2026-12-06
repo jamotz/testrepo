@@ -89,6 +89,7 @@ M = {
  "hifi_over": ("hifi/Hi-Fi Overview.png", 1500, 84),
  "hifi_land": ("hifi/Hi-Fi Landing Page.png", 760, 82),
  "hifi_prod": ("hifi/Hi-Fi Product Page - Shop - Concentrate.png", 760, 82),
+ "hifi_edu":  ("hifi/EDUCATION.png", 760, 82),
  "hifi_acct": ("hifi/Hi-Fi Account Page.png", 760, 82),
 }
 IMG = {}
