@@ -70,7 +70,6 @@ M = {
  "persona1":  ("assets/persona assets/Noelle’s Origins Customer Persona.png", 1100, 84),
  "persona2":  ("assets/persona assets/Origins Customer Persona_ Jared.png", 1100, 84),
  "flow_pain": ("flow/User Flow Analysis - Pain Points.png", 1500, 84),
- "filt_pain": ("flow/Filter - Pain Points.png", 1500, 84),
  "lofi_new":  ("lofi/Low-Fi New Sections .png", 1100, 84),
  "lofi_g1a":  ("lofi/Lo-Fi Guide Page V1a.png", 760, 82),
  "lofi_g2":   ("lofi/Lo-Fi Guide Page V2.png", 760, 82),
