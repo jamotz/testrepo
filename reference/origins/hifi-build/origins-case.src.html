@@ -200,6 +200,34 @@ figure{margin:0}
 .vtag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
   padding:2px 7px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-soft);vertical-align:1px}
 
+/* Filter structure, before/after. Reuses the SWOT tab boxes; orange marks what to look at. */
+.ftabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}
+.fpanel{margin-top:14px;padding:20px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.flegend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.flegend[hidden],.fboard[hidden]{display:none}
+.fsec{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:18px 0 10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.fsec span{color:var(--muted);letter-spacing:.08em}
+.fcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px 12px;align-items:start}
+@media(max-width:1100px){.fcols{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}}
+.fcols-i{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));max-width:420px}
+.fcol{min-width:0}
+.fcol-h{display:grid;gap:2px;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+.fcol-n{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.fcol-h b{font-family:var(--display);font-size:.92rem;color:var(--ink)}
+.fcol.is-new .fcol-h{border-bottom-color:var(--ac)}.fcol.is-new .fcol-h b{color:var(--ac)}
+.fcol.is-bad .fcol-h b{text-decoration:line-through;text-decoration-color:var(--ac);color:var(--ink-soft)}
+.fcol.is-bad .fcol-h{border-bottom-color:var(--ac)}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.fc{display:block;font-size:12.5px;line-height:1.3;padding:5px 9px;border-radius:7px;border:1px solid var(--line-2);color:var(--ink-soft);background:var(--panel-2)}
+.flegend .fc,.flegend .fc.is-bad{display:inline-block;text-decoration:none;color:var(--ink-soft)}
+.fc.is-new{border-color:var(--ac);color:var(--ink);background:color-mix(in srgb,var(--ac) 10%,var(--panel-2))}
+.fc.is-bad{border-color:color-mix(in srgb,var(--ac) 70%,transparent);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ac);background:transparent}
+.fc.is-unclear{border-style:dashed;color:var(--muted);background:transparent}
+.fgrp{margin-top:6px;padding-left:10px;border-left:1px solid var(--line-2)}
+.fgrp-h{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){.fpanel{padding:14px}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.ftabs .swt-q{display:none}}
+
 /* SWOT: four neutral tabs; the active one is outlined in orange. Below, the three stores
    side by side, each showing the selected quadrant. */
 .swot{margin-top:18px}
@@ -556,10 +584,19 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;c
       <div class="frame fit"><img data-img="flow_rec" alt="Recommended user flow"></div>
       <figcaption class="cap"><b>Redesigned user flow</b> &mdash; recommended changes across the first-time journey</figcaption>
     </figure>
-    <figure style="margin-top:20px">
-      <div class="frame fit"><img data-img="filt_rec" alt="Refined filter structures"></div>
-      <figcaption class="cap"><b>Refined filter structures</b> &mdash; sizes become contextual to product type, so a filter can never return an impossible result</figcaption>
-    </figure>
+    <div class="filters" data-filters style="margin-top:28px">
+      <div class="ftabs" role="tablist" aria-label="Filter structure">
+        <button type="button" class="swt" role="tab" id="ft-before" aria-selected="false" tabindex="-1" data-fv="before"><span class="swt-l" aria-hidden="true">01</span><b>Before</b><span class="swt-q">Nine filters, several leading nowhere</span></button>
+        <button type="button" class="swt" role="tab" id="ft-after" aria-selected="true" tabindex="0" data-fv="after"><span class="swt-l" aria-hidden="true">02</span><b>After</b><span class="swt-q">Seven filters, each tied to real inventory</span></button>
+      </div>
+      <div class="fpanel" role="tabpanel" aria-labelledby="ft-after">
+        <p class="flegend" data-fv="after"><span class="fc is-new">New or changed</span><span class="fc">Kept</span></p>
+        <p class="flegend" data-fv="before" hidden><span class="fc is-bad">Led to no or wrong products</span><span class="fc is-unclear">Unclear to customers</span><span class="fc">Worked</span></p>
+        <div class="fboard" data-fv="after"><p class="fsec">Filters <span>7 categories</span></p><div class="fcols" style="--n:7"><div class="fcol"><p class="fcol-h"><span class="fcol-n">01</span><b>On sale (button)</b><span class="sr"></span></p><ul><li class="fc">On</li><li class="fc">Off</li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">02</span><b>Feeling</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc is-new">Discovery<span class="sr"> (new)</span></li><li class="fc is-new">Adventurous<span class="sr"> (new)</span></li><li class="fc is-new">Social<span class="sr"> (new)</span></li><li class="fc is-new">Unwind<span class="sr"> (new)</span></li><li class="fc is-new">Night Life<span class="sr"> (new)</span></li><li class="fc">Holistic</li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">03</span><b>Brands</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc">Brands</li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">04</span><b>Size</b><span class="sr"></span></p><ul><li class="fc is-new">Choose product type first<span class="sr"> (new)</span></li><li class="fgrp"><span class="fgrp-h">Pre-roll</span><ul><li class="fc is-new">.5 g each<span class="sr"> (new)</span></li><li class="fc is-new">.75 g each<span class="sr"> (new)</span></li><li class="fc is-new">1 g each<span class="sr"> (new)</span></li></ul></li><li class="fgrp"><span class="fgrp-h">Flower</span><ul><li class="fc">1 g</li><li class="fc">2 g</li><li class="fc">3.5 g</li><li class="fc">7 g</li><li class="fc">14 g</li><li class="fc">21 g</li><li class="fc">28 g</li></ul></li><li class="fgrp"><span class="fgrp-h">Edible / drink</span><ul><li class="fc">2.5 mg</li><li class="fc">10 mg</li><li class="fc">30 mg</li><li class="fc">100 mg</li></ul></li><li class="fgrp"><span class="fgrp-h">Topical</span><ul><li class="fc is-new">50 mL<span class="sr"> (new)</span></li><li class="fc is-new">100 mL<span class="sr"> (new)</span></li><li class="fc is-new">200 mL<span class="sr"> (new)</span></li><li class="fc is-new">250 mL<span class="sr"> (new)</span></li></ul></li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">05</span><b>Holistic effect</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc is-new">CBD<span class="sr"> (new)</span></li><li class="fc is-new">CBG<span class="sr"> (new)</span></li><li class="fc is-new">CBN<span class="sr"> (new)</span></li><li class="fc is-new">CBC<span class="sr"> (new)</span></li><li class="fc is-new">CBV<span class="sr"> (new)</span></li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">06</span><b>THC %</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc is-new">Low (&lt;1–10%)<span class="sr"> (new)</span></li><li class="fc is-new">Moderate (10–20%)<span class="sr"> (new)</span></li><li class="fc is-new">High (20%+)<span class="sr"> (new)</span></li><li class="fc is-new">Only CBD<span class="sr"> (new)</span></li></ul></div><div class="fcol is-new"><p class="fcol-h"><span class="fcol-n">07</span><b>Terpenes</b><span class="sr"> (new)</span></p><ul><li class="fc is-new">All<span class="sr"> (new)</span></li><li class="fc is-new">Citrus (Limonene)<span class="sr"> (new)</span></li><li class="fc is-new">Piney (α-Pinene)<span class="sr"> (new)</span></li><li class="fc is-new">Pepper (Caryophyllene)<span class="sr"> (new)</span></li><li class="fc is-new">Lavender (Linalool)<span class="sr"> (new)</span></li><li class="fc is-new">Earthy (Myrcene)<span class="sr"> (new)</span></li><li class="fc is-new">Oak (Terpinolene)<span class="sr"> (new)</span></li><li class="fc is-new">Floral (Bisabolol)<span class="sr"> (new)</span></li><li class="fc is-new">Mint (Borneol)<span class="sr"> (new)</span></li><li class="fc is-new">Fruity (Geraniol)<span class="sr"> (new)</span></li><li class="fc is-new">Hops (Humulene)<span class="sr"> (new)</span></li></ul></div></div><p class="fsec">Interactive filters <span>chips at the top of the shop</span></p><div class="fcols fcols-i"><div class="fcol"><p class="fcol-h"><b>Feelings</b><span class="sr"></span></p><ul><li class="fc">Adventurous</li><li class="fc">Discovery</li><li class="fc">Social</li><li class="fc">Unwind</li><li class="fc">Night Life</li><li class="fc">Wellness</li></ul></div><div class="fcol"><p class="fcol-h"><b>Product type</b><span class="sr"></span></p><ul><li class="fc">Flower</li><li class="fc">Concentrate</li><li class="fc">Edibles</li><li class="fc">Topical</li><li class="fc">Drinks</li><li class="fc">Pre-Rolls</li><li class="fc">Vape</li></ul></div></div></div>
+        <div class="fboard" data-fv="before" hidden><p class="fsec">Filters <span>9 categories</span></p><div class="fcols" style="--n:9"><div class="fcol"><p class="fcol-h"><span class="fcol-n">01</span><b>On sale (button)</b><span class="sr"></span></p><ul><li class="fc">On</li><li class="fc">Off</li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">02</span><b>Brands</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc">Brands</li><li class="fc is-bad">Others (90)<span class="sr"> (led nowhere)</span></li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">03</span><b>Feeling</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc is-unclear">Calm<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Social<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Fun<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Creative<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Energetic<span class="sr"> (unclear)</span></li><li class="fc">Holistic</li><li class="fc is-unclear">Relaxed<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Happy<span class="sr"> (unclear)</span></li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">04</span><b>Potency</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc is-unclear">Low<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Moderate<span class="sr"> (unclear)</span></li><li class="fc is-unclear">High<span class="sr"> (unclear)</span></li><li class="fc is-unclear">Only CBD<span class="sr"> (unclear)</span></li></ul></div><div class="fcol is-bad"><p class="fcol-h"><span class="fcol-n">05</span><b>Holistic effect</b><span class="sr"> (led nowhere)</span></p><ul><li class="fc is-bad">All<span class="sr"> (led nowhere)</span></li></ul></div><div class="fcol is-bad"><p class="fcol-h"><span class="fcol-n">06</span><b>Flavors</b><span class="sr"> (led nowhere)</span></p><ul><li class="fc">All</li><li class="fc">Citrus</li><li class="fc">Diesel</li><li class="fc">Blueberry</li><li class="fc is-unclear">The other 23<span class="sr"> (unclear)</span></li></ul></div><div class="fcol is-bad"><p class="fcol-h"><span class="fcol-n">07</span><b>Size</b><span class="sr"> (led nowhere)</span></p><ul><li class="fc">.3 g</li><li class="fc">.5 g</li><li class="fc">.7 g</li><li class="fc">100 mg</li><li class="fc">10 mg</li><li class="fc">120 mg</li><li class="fc">14 g</li><li class="fc">150 mg</li><li class="fc">1 g</li><li class="fc">2.5 g</li><li class="fc">200 mg</li><li class="fc">20 mg</li><li class="fc">250 mg</li><li class="fc">25 mg</li><li class="fc">28 g</li></ul></div><div class="fcol"><p class="fcol-h"><span class="fcol-n">08</span><b>Cannabinoids</b><span class="sr"></span></p><ul><li class="fc">All</li><li class="fc is-bad">THC<span class="sr"> (led nowhere)</span></li><li class="fc is-unclear">CBD<span class="sr"> (unclear)</span></li></ul></div><div class="fcol is-bad"><p class="fcol-h"><span class="fcol-n">09</span><b>Ethos driven?</b><span class="sr"> (led nowhere)</span></p><ul><li class="fc is-bad">Nothing?<span class="sr"> (led nowhere)</span></li></ul></div></div><p class="fsec">Interactive filters <span>chips at the top of the shop</span></p><div class="fcols fcols-i"><div class="fcol"><p class="fcol-h"><b>Feelings</b><span class="sr"></span></p><ul><li class="fc">Adventurous</li><li class="fc">Discovery</li><li class="fc">Social</li><li class="fc">Unwind</li><li class="fc">Night Life</li><li class="fc">Wellness</li></ul></div><div class="fcol"><p class="fcol-h"><b>Product type</b><span class="sr"></span></p><ul><li class="fc">Flower</li><li class="fc">Concentrate</li><li class="fc">Edibles</li><li class="fc">Topical</li><li class="fc">Drinks</li><li class="fc is-bad">Gear<span class="sr"> (led nowhere)</span></li><li class="fc">Pre-Rolls</li><li class="fc">Vape</li></ul></div></div></div>
+      </div>
+      <p class="cap" style="margin-top:14px"><b>Filter structures, before and after</b> &mdash; sizes become contextual to product type, so a filter can never return an impossible result</p>
+    </div>
   </section>
 
   <section id="results">
@@ -661,6 +698,21 @@ document.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribu
       var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
       if(j===undefined)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);
     });
+  });
+})();
+/* Filter before/after tabs */
+(function(){
+  var root=document.querySelector("[data-filters]");if(!root)return;
+  var tabs=[].slice.call(root.querySelectorAll('[role="tab"]')),panel=root.querySelector(".fpanel");
+  function pick(t,focus){
+    tabs.forEach(function(b){var on=b===t;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});
+    var v=t.getAttribute("data-fv");
+    panel.querySelectorAll("[data-fv]").forEach(function(el){el.hidden=el.getAttribute("data-fv")!==v;});
+    panel.setAttribute("aria-labelledby",t.id);if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){pick(t);});
+    t.addEventListener("keydown",function(e){var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(j===undefined)return;e.preventDefault();pick(tabs[(j+tabs.length)%tabs.length],true);});
   });
 })();
 /* Header: solid once scrolled; phone menu (same behavior as the main site) */

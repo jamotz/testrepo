@@ -87,7 +87,6 @@ M = {
  "tile_v3":   ("lofi/Product Tile V3.png", 680, 86, True),
  "tile_v4":   ("lofi/Product Tile V4.png", 680, 86, True),
  "flow_rec":  ("flow/User Flow - Recommended Changes.png", 1500, 84),
- "filt_rec":  ("flow/Filters - Recommended Changes.png", 1500, 84),
  "hifi_over": ("hifi/Hi-Fi Overview.png", 1500, 84),
  "hifi_land": ("hifi/Hi-Fi Landing Page.png", 760, 82),
  "hifi_prod": ("hifi/Hi-Fi Product Page - Shop - Concentrate.png", 760, 82),
